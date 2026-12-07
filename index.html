@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🚨 緊急警報：去解凍雞肉！！！🚨</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 繁體中文粗黑體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與基本設定 */
+        * {
+            font-family: 'Noto Sans TC', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #090000;
+            transition: background-color 0.3s ease;
+        }
+
+        /* 緊急紅黑閃爍背景動畫 */
+        @keyframes sirenFlash {
+            0%, 100% { background-color: #1a0000; box-shadow: inset 0 0 80px rgba(255, 0, 0, 0.8); }
+            50% { background-color: #4a0000; box-shadow: inset 0 0 150px rgba(255, 30, 30, 1); }
+        }
+
+        .emergency-bg {
+            animation: sirenFlash 0.6s infinite;
+        }
+
+        .hyper-emergency-bg {
+            animation: sirenFlash 0.2s infinite;
+        }
+
+        /* 畫面劇烈震動動畫 */
+        @keyframes screenShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-6px, 4px) rotate(-1deg); }
+            40% { transform: translate(6px, -4px) rotate(1deg); }
+            60% { transform: translate(-5px, -5px) rotate(-0.5deg); }
+            80% { transform: translate(5px, 5px) rotate(0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .shake-normal {
+            animation: screenShake 0.4s infinite;
+        }
+
+        .shake-extreme {
+            animation: screenShake 0.12s infinite;
+        }
+
+        /* 隨機彈出嘅紅色巨字動畫 */
+        @keyframes popInChaos {
+            0% {
+                transform: translate(-50%, -50%) scale(0.1) rotate(var(--rot));
+                opacity: 0;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.25) rotate(var(--rot));
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(var(--rot));
+                opacity: 0.95;
+            }
+        }
+
+        .chaos-text {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 900;
+            color: #ff1a1a;
+            text-shadow: 
+                0 0 10px #000,
+                0 0 20px #ff0000,
+                3px 3px 0px #000,
+                -3px -3px 0px #000,
+                3px -3px 0px #000,
+                -3px 3px 0px #000;
+            white-space: nowrap;
+            animation: popInChaos 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            line-height: 1.1;
+        }
+
+        /* 警報燈旋轉動畫 */
+        @keyframes sirenPulse {
+            0%, 100% { transform: scale(1) rotate(-10deg); }
+            50% { transform: scale(1.35) rotate(10deg); }
+        }
+
+        .siren-icon {
+            display: inline-block;
+            animation: sirenPulse 0.4s infinite;
+        }
+
+        /* 逃跑按鈕平滑過渡 */
+        #runawayBtn {
+            transition: top 0.15s ease-out, left 0.15s ease-out, transform 0.1s;
+        }
+
+        /* 慶祝畫面漂浮愛心/雞髀動畫 */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .celebration-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            animation: floatUp linear forwards;
+        }
+
+        /* 頂部跑馬燈 */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 6s linear infinite;
+        }
+    </style>
+</head>
+<body class="emergency-bg text-white flex flex-col items-center justify-between relative">
+
+    <!-- 頂部緊急跑馬燈警告條 -->
+    <div id="topBanner" class="w-full bg-red-600 border-b-4 border-yellow-400 py-2 overflow-hidden z-40 shadow-lg">
+        <div class="marquee-track font-black text-yellow-300 text-lg sm:text-xl tracking-wider">
+            <span>🚨 最高級別紅色警報：立即去雪櫃解凍雞肉！ 🍗 再唔解凍今晚食空氣！ ⚠️ 唔好再碌手機喇！ 🔥 立即執行任務！ &nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span>🚨 最高級別紅色警報：立即去雪櫃解凍雞肉！ 🍗 再唔解凍今晚食空氣！ ⚠️ 唔好再碌手機喇！ 🔥 立即執行任務！ &nbsp;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- 右上角音效開關（手機瀏覽器需點擊啟動聲音） -->
+    <button id="soundToggleBtn" onclick="toggleSound()" class="fixed top-14 right-3 z-50 bg-black/80 hover:bg-black text-yellow-300 border-2 border-red-500 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold shadow-lg flex items-center gap-1.5 active:scale-95 transition">
+        <span id="soundIcon">🔇</span>
+        <span id="soundLabel">開警報聲</span>
+    </button>
+
+    <!-- 瘋狂彈出文字容器 (鋪滿成個畫面) -->
+    <div id="chaosContainer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- 主要中央警告與越變越大嘅主標題 -->
+    <main id="alertScreen" class="relative z-20 flex-1 flex flex-col items-center justify-center w-full px-4 text-center">
+        
+        <!-- 警報狀態標籤 -->
+        <div class="bg-red-700/90 border-2 border-yellow-400 text-yellow-300 px-4 py-1 rounded-full text-sm sm:text-base font-black mb-4 shadow-md animate-bounce">
+            ⚠️ 嚴重警告：啲雞肉仲喺冰格凍到硬晒！ ⚠️
+        </div>
+
+        <!-- 越變越大嘅核心紅色大字 -->
+        <div id="growingWrapper" class="shake-normal my-2 flex flex-col items-center justify-center max-w-full">
+            <div class="text-4xl sm:text-6xl mb-2">
+                <span class="siren-icon">🚨</span>
+                <span>🍗</span>
+                <span class="siren-icon">🚨</span>
+            </div>
+            <h1 id="growingText" class="font-black text-red-500 tracking-tight leading-none transition-all duration-200"
+                style="font-size: 36px; text-shadow: 0 0 20px rgba(255,0,0,0.9), 4px 4px 0 #000, -2px -2px 0 #000;">
+                去解凍雞肉！！！
+            </h1>
+        </div>
+
+        <!-- 動態挑釁/催促副標題 -->
+        <p id="subWarning" class="mt-4 text-lg sm:text-2xl font-black text-yellow-300 bg-black/75 px-4 py-2 rounded-2xl border border-red-500/80 shadow-xl max-w-md">
+            唔好扮睇唔到！即刻起身行去廚房！
+        </p>
+
+        <!-- 拖延計時器 -->
+        <div class="mt-3 text-xs sm:text-sm font-bold text-red-200 bg-red-950/80 px-3 py-1 rounded-lg border border-red-600/50">
+            你已經拖延咗 <span id="timerCount" class="text-yellow-300 text-base font-black">0</span> 秒，啲雞仲係石頭咁硬 🧊
+        </div>
+    </main>
+
+    <!-- 底部互動按鈕區 -->
+    <footer id="actionArea" class="relative z-30 w-full max-w-lg px-4 pb-8 pt-4 flex flex-col items-center gap-4">
+        
+        <!-- 唯一生路：綠色乖乖去解凍按鈕 -->
+        <button id="obeyBtn" onclick="missionAccomplished()"
+            class="w-full py-4 sm:py-5 px-6 bg-gradient-to-r from-green-500 via-emerald-500 to-green-600 hover:from-green-400 hover:to-emerald-500 text-white font-black text-2xl sm:text-3xl rounded-3xl border-4 border-white shadow-[0_0_30px_rgba(34,197,94,0.9)] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+            <span>我去解凍喇！</span>
+            <span>🫡🍗</span>
+        </button>
+
+        <!-- 整蠱按鈕：唔得閒 / 一陣先 (會周圍走佬 + 觸發更癲警告) -->
+        <button id="runawayBtn"
+            class="py-2.5 px-5 bg-neutral-800/90 hover:bg-neutral-700 text-gray-300 font-bold text-sm sm:text-base rounded-2xl border-2 border-red-500/60 shadow-lg cursor-pointer">
+            唔得閒 / 一陣先 🙄
+        </button>
+    </footer>
+
+    <!-- 完成任務後嘅甜蜜/搞笑慶祝畫面 (預設隱藏) -->
+    <section id="successScreen" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-pink-500 via-rose-500 to-amber-500 flex flex-col items-center justify-center p-6 text-center">
+        <div class="bg-white/95 text-gray-900 rounded-3xl p-6 sm:p-10 max-w-md w-full shadow-2xl border-4 border-yellow-300 transform transition-all scale-100">
+            <div class="text-6xl sm:text-7xl mb-4 animate-bounce">
+                🍗❤️🥰
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black text-rose-600 mb-3">
+                算你識做！乖仔！
+            </h2>
+            <p class="text-lg sm:text-xl font-bold text-gray-800 mb-4 leading-relaxed">
+                警報解除！今晚有香噴噴嘅雞食喇！<br>
+                <span class="text-sm text-rose-500 font-bold">（記得真係要拎出嚟解凍，唔好呃我！）</span>
+            </p>
+            <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-3 mb-6 text-sm font-bold text-amber-900">
+                ✅ 任務進度：男朋友已成功離開梳化前往雪櫃
+            </div>
+            <button onclick="resetMadness()" class="w-full py-3 px-4 bg-rose-500 hover:bg-rose-600 text-white font-black rounded-2xl text-base shadow-md active:scale-95 transition">
+                唔小心撳錯，再警報過！🚨
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // --- 狀態變數設定 ---
+        let isSolved = false;
+        let currentFontSize = 36; // 初始主文字大小 (px)
+        const maxFontSize = window.innerWidth < 640 ? 92 : 145; // 手機與桌面最大字體上限
+        let secondsElapsed = 0;
+        let chaosLevel = 1;
+        let runawayCount = 0;
+        let audioCtx = null;
+        let isSoundOn = false;
+        let popInterval = null;
+        let growInterval = null;
+        let timerInterval = null;
+        let sirenBeepInterval = null;
+
+        // 瘋狂彈出嘅廣東話催促字句庫
+        const franticPhrases = [
+            "去解凍雞肉！！！",
+            "快啲去解凍雞肉！！",
+            "仲唔去解凍雞肉？！",
+            "啲雞肉仲喺冰格啊！！！",
+            "再唔解凍今晚食空氣！",
+            "行去廚房開雪櫃門！！",
+            "唔好再打機/碌IG喇！！",
+            "舊雞仲硬過石頭啊！！",
+            "救命啊快啲解凍！！",
+            "聽唔聽到啊？！解凍！！",
+            "🍗🍗🍗 解凍雞肉！！",
+            "🚨 紅色暴雨級解凍警報 🚨",
+            "一陣煮唔熟你負責？！",
+            "即刻！馬上去解凍！！"
+        ];
+
+        // 撳「一陣先」之後嘅暴走字句
+        const angrySubWarnings = [
+            "仲一陣先？！再唔解凍今晚食空氣啦！！",
+            "你居然敢撳「一陣先」？！警報升級！！",
+            "唔准一陣先！舊雞唔會自己變軟㗎！！",
+            "再撳我就搵埋你阿媽一齊催你！！",
+            "無得揀「唔得閒」，快啲去開雪櫃！！"
+        ];
+
+        // DOM 元素參照
+        const growingText = document.getElementById('growingText');
+        const growingWrapper = document.getElementById('growingWrapper');
+        const chaosContainer = document.getElementById('chaosContainer');
+        const subWarning = document.getElementById('subWarning');
+        const timerCount = document.getElementById('timerCount');
+        const runawayBtn = document.getElementById('runawayBtn');
+        const obeyBtn = document.getElementById('obeyBtn');
+        const successScreen = document.getElementById('successScreen');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundLabel = document.getElementById('soundLabel');
+
+        // --- Web Audio API 合成超煩膠警報聲 (無需外部音檔) ---
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSirenTone() {
+            if (!isSoundOn || isSolved) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sawtooth';
+                const now = audioCtx.currentTime;
+                // 高低音警報頻率切換
+                osc.frequency.setValueAtTime(780, now);
+                osc.frequency.linearRampToValueAtTime(1150, now + 0.15);
+                osc.frequency.linearRampToValueAtTime(680, now + 0.3);
+
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.33);
+            } catch (e) {
+                console.warn("Audio play blocked until user interaction", e);
+            }
+        }
+
+        function toggleSound() {
+            initAudio();
+            isSoundOn = !isSoundOn;
+            if (isSoundOn) {
+                soundIcon.textContent = "🔊";
+                soundLabel.textContent = "警報聲ON";
+                playSirenTone();
+            } else {
+                soundIcon.textContent = "🔇";
+                soundLabel.textContent = "開警報聲";
+            }
+        }
+
+        // 首次點擊畫面任何地方自動解鎖並開啟警報音效，增加驚喜感
+        document.body.addEventListener('pointerdown', function firstTouch() {
+            if (!isSoundOn && !isSolved) {
+                isSoundOn = true;
+                soundIcon.textContent = "🔊";
+                soundLabel.textContent = "警報聲ON";
+                playSirenTone();
+            }
+            document.body.removeEventListener('pointerdown', firstTouch);
+        }, { once: true });
+
+        // --- 畫面瘋狂彈出紅色大字邏輯 ---
+        function spawnChaosText(customText = null, forceBig = false) {
+            if (isSolved) return;
+
+            const el = document.createElement('div');
+            el.className = 'chaos-text';
+
+            // 隨機挑選字句
+            const text = customText || franticPhrases[Math.floor(Math.random() * franticPhrases.length)];
+            el.textContent = text;
+
+            // 隨機位置 (避開最邊緣以免完全睇唔到)
+            const x = 10 + Math.random() * 80; // 10% - 90% vw
+            const y = 12 + Math.random() * 76; // 12% - 88% vh
+            el.style.left = `${x}%`;
+            el.style.top = `${y}%`;
+
+            // 隨機傾斜角度 (-28度 到 +28度)
+            const rotation = (Math.random() - 0.5) * 56;
+            el.style.setProperty('--rot', `${rotation}deg`);
+
+            // 隨時間越長，彈出嘅字越大！
+            const baseSize = forceBig ? 34 : (18 + Math.min(secondsElapsed * 1.2, 32));
+            const randomSize = baseSize + Math.random() * (14 * chaosLevel);
+            el.style.fontSize = `${Math.min(randomSize, 64)}px`;
+
+            // 隨機紅/黃/白高對比色
+            const colors = ['#ff1a1a', '#ff0000', '#ff4d4d', '#facc15', '#ff2a55'];
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            chaosContainer.appendChild(el);
+
+            // 限制畫面上最多同時存在 45 個彈出字，保持流暢唔會 lag 機
+            if (chaosContainer.children.length > 45) {
+                chaosContainer.removeChild(chaosContainer.firstChild);
+            }
+        }
+
+        // --- 主標題越變越大 + 換字邏輯 ---
+        const mainTitles = [
+            "去解凍雞肉！！！",
+            "快啲去解凍雞肉！！",
+            "仲唔去解凍雞肉？！",
+            "啲雞肉仲喺冰格啊！！！",
+            "即刻去解凍雞肉！！！"
+        ];
+        let titleIndex = 0;
+
+        function growMainText() {
+            if (isSolved) return;
+
+            // 每次放大字體，越嚟越迫爆螢幕
+            if (currentFontSize < maxFontSize) {
+                currentFontSize += 2.2 * chaosLevel;
+                growingText.style.fontSize = `${Math.min(currentFontSize, maxFontSize)}px`;
+            }
+
+            // 每隔幾次切換更激動嘅主標題
+            if (Math.random() < 0.35) {
+                titleIndex = (titleIndex + 1) % mainTitles.length;
+                growingText.textContent = mainTitles[titleIndex];
+            }
+        }
+
+        // --- 整蠱「唔得閒 / 一陣先」按鈕逃跑與暴走 ---
+        function triggerRunaway(e) {
+            if (e) e.preventDefault();
+            if (isSolved) return;
+
+            runawayCount++;
+            chaosLevel = Math.min(chaosLevel + 0.5, 3.5);
+
+            // 開啟聲音並響一聲
+            if (!isSoundOn) {
+                isSoundOn = true;
+                soundIcon.textContent = "🔊";
+                soundLabel.textContent = "警報聲ON";
+            }
+            playSirenTone();
+
+            // 升級背景閃爍同震動強度
+            document.body.classList.remove('emergency-bg');
+            document.body.classList.add('hyper-emergency-bg');
+            growingWrapper.classList.remove('shake-normal');
+            growingWrapper.classList.add('shake-extreme');
+
+            // 更新暴走副標題
+            const angryMsg = angrySubWarnings[Math.min(runawayCount - 1, angrySubWarnings.length - 1)];
+            subWarning.textContent = angryMsg;
+            subWarning.classList.add('bg-red-700', 'scale-105');
+
+            // 一次過瘋狂爆出 6 個巨型紅色警告字
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    spawnChaosText(i === 0 ? "仲一陣先？！去解凍！！" : null, true);
+                }, i * 60);
+            }
+
+            // 令綠色「我去解凍喇」按鈕越變越大，逼佢撳
+            const currentScale = 1 + Math.min(runawayCount * 0.08, 0.45);
+            obeyBtn.style.transform = `scale(${currentScale})`;
+
+            // 計算安全隨機座標令「一陣先」按鈕周圍飛走
+            const btnRect = runawayBtn.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+            const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(60, Math.floor(Math.random() * maxY));
+
+            runawayBtn.style.position = 'fixed';
+            runawayBtn.style.left = `${randomX}px`;
+            runawayBtn.style.top = `${randomY}px`;
+            runawayBtn.style.zIndex = '45';
+
+            // 改按鈕文字串佢
+            const taunts = [
+                "你捉我唔到㗎 😜",
+                "唔准撳一陣先！",
+                "快啲撳綠色掣啦！",
+                "再撳我爆螢幕喇！",
+                "放棄啦去解凍喇！"
+            ];
+            runawayBtn.textContent = taunts[runawayCount % taunts.length];
+        }
+
+        // 同時支援電腦 hover 同手機 touch/click
+        runawayBtn.addEventListener('mouseover', triggerRunaway);
+        runawayBtn.addEventListener('touchstart', triggerRunaway, { passive: false });
+        runawayBtn.addEventListener('click', triggerRunaway);
+
+        // --- 啟動所有瘋狂計時器 ---
+        function startMadness() {
+            // 初始先彈幾個字暖身
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => spawnChaosText(), i * 150);
+            }
+
+            // 每 0.45 秒瘋狂彈新紅色字
+            popInterval = setInterval(() => {
+                spawnChaosText();
+                if (chaosLevel > 1.5) {
+                    spawnChaosText(); // 暴走模式雙倍彈字
+                }
+            }, 450);
+
+            // 每 0.5 秒令中央主字越變越大
+            growInterval = setInterval(growMainText, 500);
+
+            // 每秒更新拖延秒數及播放警報音
+            timerInterval = setInterval(() => {
+                if (isSolved) return;
+                secondsElapsed++;
+                timerCount.textContent = secondsElapsed;
+                playSirenTone();
+
+                // 拖延超過 10 秒自動進入極限暴走
+                if (secondsElapsed === 10) {
+                    chaosLevel += 0.8;
+                    growingWrapper.classList.remove('shake-normal');
+                    growingWrapper.classList.add('shake-extreme');
+                }
+            }, 1000);
+        }
+
+        // --- 乖乖撳「我去解凍喇」：停止瘋狂並切換甜蜜慶祝畫面 ---
+        function missionAccomplished() {
+            isSolved = true;
+            clearInterval(popInterval);
+            clearInterval(growInterval);
+            clearInterval(timerInterval);
+
+            // 播放開心和弦音效
+            if (isSoundOn && audioCtx) {
+                try {
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+                        gain.gain.setValueAtTime(0.15, audioCtx.currentTime + idx * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.1 + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(audioCtx.currentTime + idx * 0.1);
+                        osc.stop(audioCtx.currentTime + idx * 0.1 + 0.42);
+                    });
+                } catch (e) {}
+            }
+
+            // 顯示慶祝畫面
+            successScreen.classList.remove('hidden');
+            spawnCelebrationParticles();
+        }
+
+        // 產生漂浮愛心同雞髀慶祝特效
+        function spawnCelebrationParticles() {
+            const emojis = ['🍗', '❤️', '🥰', '✨', '🎉', '💖', '🐔'];
+            for (let i = 0; i < 35; i++) {
+                setTimeout(() => {
+                    if (!isSolved) return;
+                    const p = document.createElement('div');
+                    p.className = 'celebration-particle';
+                    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    p.style.left = `${Math.random() * 95}vw`;
+                    p.style.fontSize = `${24 + Math.random() * 28}px`;
+                    p.style.animationDuration = `${2.5 + Math.random() * 2.5}s`;
+                    successScreen.appendChild(p);
+
+                    setTimeout(() => p.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // 重設功能（萬一佢想再玩多次）
+        function resetMadness() {
+            isSolved = false;
+            currentFontSize = 36;
+            secondsElapsed = 0;
+            chaosLevel = 1;
+            runawayCount = 0;
+
+            chaosContainer.innerHTML = '';
+            growingText.style.fontSize = '36px';
+            growingText.textContent = '去解凍雞肉！！！';
+            timerCount.textContent = '0';
+            subWarning.textContent = '唔好扮睇唔到！即刻起身行去廚房！';
+            subWarning.classList.remove('bg-red-700', 'scale-105');
+
+            document.body.className = 'emergency-bg text-white flex flex-col items-center justify-between relative';
+            growingWrapper.className = 'shake-normal my-2 flex flex-col items-center justify-center max-w-full';
+
+            // 還原按鈕位置與大小
+            obeyBtn.style.transform = 'scale(1)';
+            runawayBtn.style.position = 'static';
+            runawayBtn.textContent = '唔得閒 / 一陣先 🙄';
+
+            successScreen.classList.add('hidden');
+            startMadness();
+        }
+
+        // 網頁載入完成即刻啟動警報！
+        window.onload = function() {
+            startMadness();
+        };
+    </script>
+</body>
+</html>
